@@ -1,15 +1,13 @@
 class Solution {
 public:
     double minimumAverage(vector<int>& nums) {
-        vector<double> averages;
         sort(nums.begin(), nums.end());
-        int i=0, j=nums.size()-1;
-        while(i<j){
-            double avg=(nums[i]+nums[j])/2.0;
-            averages.push_back(avg);
-            i++; j--;
+        double ans=INT_MAX;
+        int n=nums.size();
+        for(int i=0; i<n/2; i++){
+            double avg=(nums[i]+nums[n-1-i])/2.0;
+            ans=min(ans, avg);
         }
-        sort(averages.begin(), averages.end());
-        return averages[0];
+        return ans;
     }
 };
