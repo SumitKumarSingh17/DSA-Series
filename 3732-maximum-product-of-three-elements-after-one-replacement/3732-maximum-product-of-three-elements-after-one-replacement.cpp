@@ -1,12 +1,15 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        vector<int> arr;
-        for(int i=0; i<nums.size(); i++){
-            arr.push_back(abs(nums[i]));
+        int lar=0, slar=0;
+        for(int i:nums){
+            i=abs(i);
+            if(lar<=i){
+                slar=lar;
+                lar=i;
+            }
+            else if(slar<=i) slar=i;
         }
-        sort(arr.begin(), arr.end());
-        int n=arr.size();
-        return 1LL* arr[n-1]*arr[n-2]*1e5;
+        return 1LL*lar*slar*1e5;
     }
 };
